@@ -1,6 +1,7 @@
 import { routes } from '../../routes.ts'
 
 import DiveUpload from '../components/dive-upload.tsx'
+import DiveList from "../components/dive-list.tsx";
 /*
 import { getBookBySlug } from '../models/books.ts'
 import { BookCard } from '../components/book-card.tsx'
@@ -10,17 +11,21 @@ import { SESSION_ID_KEY } from '../middleware/auth.ts'
 */
 
 export async function resolveFrame(frameSrc: string) {
-  let url = new URL(frameSrc, 'http://localhost:44100')
+  const url = new URL(frameSrc, 'http://localhost:44100')
 
   console.log('Resolving frame for URL:', url.href)
 
   const isdiveUpload = routes.dive.upload.index.match(url)
-
   if (isdiveUpload) {
     return <DiveUpload />
   }
 
-/*  let bookCardMatch = routes.fragments.bookCard.match(url)
+    const isdiveList = routes.dive.index.match(url)
+    if (isdiveList) {
+        return <DiveList />
+    }
+
+  /*  let bookCardMatch = routes.fragments.bookCard.match(url)
   if (bookCardMatch) {
     let slug = bookCardMatch.params.slug
     let book = getBookBySlug(slug)

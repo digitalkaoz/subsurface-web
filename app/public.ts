@@ -1,24 +1,29 @@
-import * as path from 'node:path'
 import type { BuildRouteHandler } from '@remix-run/fetch-router'
-import { openFile } from '@remix-run/lazy-file/fs'
+import type { routes } from '../routes.ts'
+import * as path from 'node:path'
 
-import { routes } from '../routes.ts'
+import { openFile } from '@remix-run/lazy-file/fs'
 
 const publicDir = path.join(import.meta.dirname, '..', 'public')
 const publicAssetsDir = path.join(publicDir, 'assets')
 const publicImagesDir = path.join(publicDir, 'images')
+const publicStylesDir = path.join(publicDir, 'styles')
 
-export let assets: BuildRouteHandler<'GET', typeof routes.assets> = async ({ params }) => {
+export const assets: BuildRouteHandler<'GET', typeof routes.assets> = async ({ params }) => {
   return serveFile(path.join(publicAssetsDir, params.path))
 }
 
-export let images: BuildRouteHandler<'GET', typeof routes.images> = async ({ params }) => {
+export const styles: BuildRouteHandler<'GET', typeof routes.styles> = async ({ params }) => {
+  return serveFile(path.join(publicStylesDir, params.path))
+}
+
+export const images: BuildRouteHandler<'GET', typeof routes.images> = async ({ params }) => {
   return serveFile(path.join(publicImagesDir, params.path))
 }
 
 function serveFile(filename: string): Response {
   try {
-    let file = openFile(filename)
+    const file = openFile(filename)
 
     return new Response(file, {
       headers: {
@@ -26,7 +31,8 @@ function serveFile(filename: string): Response {
         'Content-Type': file.type,
       },
     })
-  } catch (error) {
+  }
+  catch (error) {
     if (isNoEntityError(error)) {
       return new Response('Not found', { status: 404 })
     }

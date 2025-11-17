@@ -1,36 +1,48 @@
 {
   "name": "subsurface-web",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
   "type": "module",
-  "scripts": {
-    "dev": "NODE_ENV=development tsx watch server.ts",
-    "dev:browser": "esbuild app/assets/*.tsx --outbase=app/assets --outdir=public/assets --bundle --minify --splitting --format=esm --entry-names='[dir]/[name]' --chunk-names='chunks/[name]-[hash]' --sourcemap --watch",
-    "start": "tsx server.ts",
-    "test": "NODE_ENV=test tsx --test",
-    "typecheck": "tsc --noEmit"
-  },
-  "engines" : { 
-    "node" : ">=25.0.0"
-  },
-  "keywords": [],
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.20.0",
+  "description": "",
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.20.0",
+  "keywords": [],
+  "main": "index.js",
+  "engines": {
+    "node": ">=25.0.0"
+  },
+  "scripts": {
+    "dev:node": "NODE_ENV=development tsx watch server.ts",
+    "dev:css": "tailwindcss -i ./app/index.css -o ./public/styles/output.css --watch",
+    "dev:browser": "esbuild app/assets/*.tsx --outbase=app/assets --outdir=public/assets --bundle --minify --splitting --format=esm --entry-names='[dir]/[name]' --chunk-names='chunks/[name]-[hash]' --sourcemap --watch",
+    "dev": "pnpm run \"/^dev:.*/\"",
+    "start": "tsx server.ts",
+    "test": "NODE_ENV=test tsx --test",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .js,.ts,.tsx,.jsx",
+    "format": "prettier --write ."
+  },
   "dependencies": {
     "@remix-run/dom": "0.0.0-experimental-remix-jam.1",
     "@remix-run/events": "0.0.0-experimental-remix-jam.1",
     "@remix-run/fetch-router": "^0.7.0",
     "@remix-run/file-storage": "^0.10.0",
     "@remix-run/headers": "^0.14.0",
+    "@remix-run/interaction": "^0.1.0",
     "@remix-run/lazy-file": "^3.6.0",
     "@remix-run/node-fetch-server": "^0.11.0",
-    "fit-file-parser": "^1.21.0"
+    "@tailwindcss/cli": "^4.1.17",
+    "d3": "^7.9.0",
+    "fit-file-parser": "^1.21.0",
+    "tailwindcss": "^4.1.17"
   },
   "devDependencies": {
+    "@antfu/eslint-config": "^6.2.0",
+    "@types/d3": "^7.4.3",
     "@types/node": "^24.9.2",
     "esbuild": "^0.25.11",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   }

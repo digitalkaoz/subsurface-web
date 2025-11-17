@@ -1,15 +1,15 @@
 {
   "compilerOptions": {
-    "strict": true,
+    "target": "ESNext",
+    "jsx": "react-jsx",
+    "jsxImportSource": "@remix-run/dom",
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "module": "ES2022",
     "moduleResolution": "Bundler",
-    "target": "ESNext",
     "allowImportingTsExtensions": true,
+    "strict": true,
     "rewriteRelativeImportExtensions": true,
     "verbatimModuleSyntax": true,
-    "skipLibCheck": true,
-    "jsx": "react-jsx",
-    "jsxImportSource": "@remix-run/dom",
+    "skipLibCheck": true
   }
 }
